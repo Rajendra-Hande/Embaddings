@@ -42,7 +42,9 @@ def cosine_similarity(vec1, vec2):
     return dot_product / (magnitude1 * magnitude2)
 
 # second approach to calculate cosine similarity using numpy
-def similarity_numpy(vec1, vec2):    
+def cosine_similarity_numpy(vec1, vec2):
+    if len(vec1) != len(vec2):
+        raise ValueError("Vectors must be of the same length")    
     vec1 = np.array(vec1)
     vec2 = np.array(vec2)
     dot_product = np.dot(vec1, vec2)
@@ -53,7 +55,7 @@ def similarity_numpy(vec1, vec2):
     return dot_product / (magnitude1 * magnitude2)
 
 print(f"\nCosine Similarity: {cosine_similarity(vector1, vector2):.2f}")
-print(f"Cosine Similarity (NumPy): {similarity_numpy(vector1, vector2):.2f}")
+print(f"Cosine Similarity (NumPy): {cosine_similarity_numpy(vector1, vector2):.2f}")
 
 
 
