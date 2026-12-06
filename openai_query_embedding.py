@@ -15,6 +15,6 @@ embeddings = OpenAIEmbeddings(
     api_key=os.getenv("OPENROUTER_API_KEY"),
     base_url="https://openrouter.ai/api/v1"
 )
-embeddings = embeddings.embed_query("Hello world")
-print(embeddings)
+vector = embeddings.embed_query("Hello world")
+print(vector)
 
