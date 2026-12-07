@@ -1,10 +1,17 @@
-from langcahain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
 import os
+import math
 
 load_dotenv()
+
+def euclidean_distance(vec1, vec2):
+
+    if(len(vec1) != len(vec2)):
+        raise ValueError("Vectors must be of the same length.")
+    return math.sqrt(sum((a - b) ** 2 for a, b in zip(vec1, vec2)))
 
 # create three documents with page_content and metadata
 documents = [
@@ -41,7 +48,20 @@ vectors = embeddings.embed_documents(texts)
 query = input("Enter your query: ")
 query_vector = embeddings.embed_query(query)
 
-def euclidean_distance(vec1, vec2):
-    
-    return sum((a - b) ** 2 for a, b in zip(vec1, vec2)) ** 0.5
+score = []    
+for vector in vectors:
+    distance = euclidean_distance(query_vector, vector)
+    score.append(distance)
+
+print("\nEuclidean distances between the query and each document chunk:")
+for index, distance in enumerate(score):
+    print(f"\n" +"="*50)
+    print(f"Chunk {index + 1}")
+    print(f"="*50)
+    print(f"Document Chunk: {chunks[index].page_content}")
+    print(f"Metadata: {chunks[index].metadata}")
+    print(f"embedding_vector: {vectors[index][:10]}")  # Print the first 10 dimensions of the embedding
+    print(f"Length of embedding: {len(vectors[index])}")
+    print(f"Euclidean Distance: {distance}")
+
 
