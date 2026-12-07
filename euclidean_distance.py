@@ -48,20 +48,20 @@ vectors = embeddings.embed_documents(texts)
 query = input("Enter your query: ")
 query_vector = embeddings.embed_query(query)
 
-score = []    
+distances = []    
 for vector in vectors:
     distance = euclidean_distance(query_vector, vector)
-    score.append(distance)
+    distances.append(distance)
 
 print("\nEuclidean distances between the query and each document chunk:")
-for index, distance in enumerate(score):
-    print(f"\n" +"="*50)
+for index, (distance, chunk) in enumerate(zip(distances, chunks)):
+    print(f"="*50)
     print(f"Chunk {index + 1}")
     print(f"="*50)
-    print(f"Document Chunk: {chunks[index].page_content}")
-    print(f"Metadata: {chunks[index].metadata}")
+    print(f"Document Chunk: {chunk.page_content}")
+    print(f"Metadata: {chunk.metadata}")
     print(f"embedding_vector: {vectors[index][:10]}")  # Print the first 10 dimensions of the embedding
     print(f"Length of embedding: {len(vectors[index])}")
     print(f"Euclidean Distance: {distance}")
-
+    
 
