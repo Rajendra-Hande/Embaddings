@@ -36,17 +36,17 @@ splitter = RecursiveCharacterTextSplitter(
 
 chunks =  splitter.split_documents(documents)
 
-embeddings = OpenAIEmbeddings(
+embedding = OpenAIEmbeddings(
     model="text-embedding-3-small",
     base_url="https://openrouter.ai/api/v1",
     api_key=os.getenv("OPENROUTER_API_KEY")
 )
 texts = [chunk.page_content for chunk in chunks]
 
-vectors = embeddings.embed_documents(texts) 
+vectors = embedding.embed_documents(texts) 
 
 query = input("Enter your query: ")
-query_vector = embeddings.embed_query(query)
+query_vector = embedding.embed_query(query)
 
 distances = []    
 for vector in vectors:
