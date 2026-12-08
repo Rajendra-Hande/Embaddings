@@ -20,7 +20,7 @@ documents = [
         metadata={"source": "article", "topic": "embeddings"}      
     )]
 
-embeddings = OpenAIEmbeddings(
+embedding = OpenAIEmbeddings(
     model="text-embedding-3-small", 
     base_url="https://openrouter.ai/api/v1",
     api_key=os.getenv("OPENROUTER_API_KEY") 
@@ -28,7 +28,7 @@ embeddings = OpenAIEmbeddings(
 
 texts = [doc.page_content for doc in documents]
 
-vectors = embeddings.embed_documents(texts)
+vectors = embedding.embed_documents(texts)
 
 #create a list of records containing document, metadata, and embedding_vector
 recoreds = []
