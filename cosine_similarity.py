@@ -6,7 +6,7 @@ import math
 
 load_dotenv()
 
-embeddings = OpenAIEmbeddings(
+embedding = OpenAIEmbeddings(
     model="text-embedding-3-small",
     api_key=os.getenv("OPENROUTER_API_KEY"),
     base_url="https://openrouter.ai/api/v1" 
@@ -15,7 +15,7 @@ embeddings = OpenAIEmbeddings(
 query1 = input("Enter the first query: ")
 query2 = input("Enter the second query: ")
 
-vector1 = embeddings.embed_query(query1)
+vector1 = embedding.embed_query(query1)
 print("\n" + "="*50)
 print(f"Details of Vector1")
 print("="*50)
@@ -26,7 +26,7 @@ print(vector1[:10])  # Print the first 10 dimensions of the embedding for query1
 print("\n" + "="*50)
 print(f"Details of Vector2")
 print("="*50)
-vector2 = embeddings.embed_query(query2)
+vector2 = embedding.embed_query(query2)
 print(f"length of embedding for query2: {len(vector2)}")
 print(vector2[:10])  # Print the first 10 dimensions of the embedding for query2
 
