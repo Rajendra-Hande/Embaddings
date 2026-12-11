@@ -42,6 +42,7 @@ vector_store = InMemoryVectorStore.from_documents(
 )
 
 # 3. You can also create a vector store directly from texts using the `from_texts` class method
+
 texts = [
     "Python is easy",
     "LangChain supports RAG"
