@@ -38,7 +38,7 @@ print(ids)
 # 2. You can also create a vector store directly from documents using the `from_documents` class method
 vector_store = InMemoryVectorStore.from_documents(
     documents,
-    embeddings
+    embedding
 )
 
 # 3. You can also create a vector store directly from texts using the `from_texts` class method
@@ -49,9 +49,21 @@ texts = [
 
 vector_store = InMemoryVectorStore.from_texts(
     texts,
-    embeddings
+    embedding
 )
+
+# 4. You can perform a similarity search to find documents similar to a query
 
 results = vector_store.similarity_search("What is LangChain?", k=2)
 for doc in results:
-    print(doc.page_content, doc.metadata)
+    print(doc.page_content)
+
+results = vector_store.similarity_search_with_score("What is LangChain?", k=2)
+for doc, score in results:
+    print(f"Score: {score}, Content: {doc.page_content}")
+
+
+docs = vector_store.max_marginal_relevance_search(
+    "Python",
+    k=3
+)
