@@ -68,3 +68,9 @@ docs = vector_store.max_marginal_relevance_search(
     "Python",
     k=3
 )
+
+retriever = vector_store.as_retriever()
+
+docs = retriever.invoke("Python", k=1)
+for doc in docs:
+    print(f"Content: {doc.page_content}")
